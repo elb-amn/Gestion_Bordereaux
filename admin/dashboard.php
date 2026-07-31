@@ -43,7 +43,58 @@ function statutBadge($statut) {
     return '<span class="badge badge-yellow">Brouillon</span>';
 }
 
+function getOrganismeStyle($nomOrganisme) {
+    $nom = strtoupper(trim($nomOrganisme));
+    if ($nom === 'CNOPS') {
+        return [
+            'card_bg' => 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
+            'badge' => 'CNOPS • Secteur Public',
+            'badge_bg' => 'rgba(255, 255, 255, 0.2)',
+            'badge_color' => '#ffffff',
+            'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V10m0 0l-2 2m2-2l2 2m-2-2v8"></path></svg>',
+            'desc' => 'Génération & Suivi HDJ CNOPS',
+            'shadow' => 'rgba(30, 58, 138, 0.28)',
+            'icon_bg' => 'rgba(255, 255, 255, 0.18)'
+        ];
+    }
+    if ($nom === 'CNSS') {
+        return [
+            'card_bg' => 'linear-gradient(135deg, #065f46 0%, #059669 100%)',
+            'badge' => 'CNSS • Secteur Privé',
+            'badge_bg' => 'rgba(255, 255, 255, 0.2)',
+            'badge_color' => '#ffffff',
+            'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>',
+            'desc' => 'Génération & Suivi AMO CNSS',
+            'shadow' => 'rgba(6, 95, 70, 0.28)',
+            'icon_bg' => 'rgba(255, 255, 255, 0.18)'
+        ];
+    }
+    if ($nom === 'AMO TADAMON' || $nom === 'AMO') {
+        return [
+            'card_bg' => 'linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)',
+            'badge' => 'AMO TADAMON • Solidarité',
+            'badge_bg' => 'rgba(255, 255, 255, 0.2)',
+            'badge_color' => '#ffffff',
+            'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>',
+            'desc' => 'Génération Régime Tadamon',
+            'shadow' => 'rgba(91, 33, 182, 0.28)',
+            'icon_bg' => 'rgba(255, 255, 255, 0.18)'
+        ];
+    }
+    return [
+        'card_bg' => 'linear-gradient(135deg, #1e293b 0%, #475569 100%)',
+        'badge' => htmlspecialchars($nom),
+        'badge_bg' => 'rgba(255, 255, 255, 0.2)',
+        'badge_color' => '#ffffff',
+        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>',
+        'desc' => 'Création Nouveau Bordereau',
+        'shadow' => 'rgba(30, 41, 59, 0.28)',
+        'icon_bg' => 'rgba(255, 255, 255, 0.18)'
+    ];
+}
+
 $adminName = $_SESSION['prenom'] ?? 'Admin';
+
 
 $organismes = $pdo->query("
     SELECT *
@@ -394,34 +445,57 @@ $imports = $pdo->query("
     </section>
 
     <section class="section-card">
-        <div class="flex flex-wrap justify-between items-end gap-4 mb-5">
+        <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
             <div>
-                <h3 class="text-2xl font-black">Bordereaux par organisme</h3>
-                <p class="text-slate-500 mt-1">Créer rapidement un nouveau bordereau selon l'organisme.</p>
+                <h3 class="text-2xl font-black text-slate-900">Bordereaux par organisme</h3>
+                <p class="text-slate-500 mt-1 font-medium">Créer rapidement un nouveau bordereau selon l'organisme sélectionné.</p>
             </div>
 
-            <a href="../bordereaux_list.php" class="btn btn-green">
+            <a href="../bordereaux_list.php" class="btn btn-green shadow-md hover:shadow-lg">
                 Voir tous les bordereaux
             </a>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-4">
+        <div class="grid md:grid-cols-3 gap-6">
             <?php foreach ($organismes as $org): ?>
+                <?php $theme = getOrganismeStyle($org['nom_organisme']); ?>
                 <a href="../bordereau.php?organisme=<?= urlencode($org['nom_organisme']) ?>"
-                   class="action-card">
+                   class="group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl"
+                   style="background: <?= $theme['card_bg'] ?>; box-shadow: 0 14px 30px <?= $theme['shadow'] ?>; text-decoration: none;">
+
+                    <!-- Decorative Background Circle -->
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full opacity-20 bg-white pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase"
+                              style="background: <?= $theme['badge_bg'] ?>; color: <?= $theme['badge_color'] ?>;">
+                            <?= $theme['badge'] ?>
+                        </span>
+
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110"
+                             style="background: <?= $theme['icon_bg'] ?>;">
+                            <?= $theme['icon'] ?>
+                        </div>
+                    </div>
+
                     <div>
-                        <p class="text-sm text-slate-500 font-semibold">Nouveau bordereau</p>
-                        <h4 class="text-xl font-black">
+                        <h4 class="text-3xl font-black text-white tracking-tight mb-1">
                             <?= htmlspecialchars($org['nom_organisme']) ?>
                         </h4>
+                        <p class="text-sm font-semibold opacity-90 text-white">
+                            <?= $theme['desc'] ?>
+                        </p>
                     </div>
-                    <div class="action-icon">
-                        +
+
+                    <div class="mt-6 pt-4 border-t border-white/20 flex justify-between items-center text-xs font-bold text-white">
+                        <span>Créer un bordereau</span>
+                        <span class="text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </div>
                 </a>
             <?php endforeach; ?>
         </div>
     </section>
+
 
     <section class="section-card">
         <div class="flex flex-wrap justify-between items-end gap-4 mb-5">

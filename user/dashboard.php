@@ -74,17 +74,45 @@ $stmt = $pdo->prepare("SELECT COUNT(*) FROM bordereaux WHERE organisme = :organi
 $stmt->execute([":organisme" => $organisme]);
 $bordereauxRejetes = $stmt->fetchColumn();
 
-$stmt = $pdo->prepare("SELECT COUNT(*) FROM patients_cnops WHERE organisme = :organisme AND statut_delai = 'alerte_45'");
+$stmt = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM bordereau_lignes bl
+    INNER JOIN bordereaux b ON bl.id_bordereau = b.id_bordereau
+    WHERE b.organisme = :organisme AND bl.statut_delai = 'alerte_45'
+");
 $stmt->execute([":organisme" => $organisme]);
 $alerte45 = $stmt->fetchColumn();
 
-$stmt = $pdo->prepare("SELECT COUNT(*) FROM patients_cnops WHERE organisme = :organisme AND statut_delai = 'risque_retard'");
+$stmt = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM bordereau_lignes bl
+    INNER JOIN bordereaux b ON bl.id_bordereau = b.id_bordereau
+    WHERE b.organisme = :organisme AND bl.statut_delai = 'risque_retard'
+");
 $stmt->execute([":organisme" => $organisme]);
 $risqueRetard = $stmt->fetchColumn();
 
-$stmt = $pdo->prepare("SELECT COUNT(*) FROM patients_cnops WHERE organisme = :organisme AND statut_delai = 'risque_rejet'");
+$stmt = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM bordereau_lignes bl
+    INNER JOIN bordereaux b ON bl.id_bordereau = b.id_bordereau
+    WHERE b.organisme = :organisme AND bl.statut_delai = 'risque_rejet'
+");
 $stmt->execute([":organisme" => $organisme]);
 $risqueRejet = $stmt->fetchColumn();
+
+$stmt = $pdo->prepare("
+    SELECT COUNT(*) 
+    FROM bordereau_lignes bl
+    INNER JOIN bordereaux b ON bl.id_bordereau = b.id_bordereau
+    WHERE b.organisme = :organisme AND bl.statut_delai = 'normal'
+");
+$stmt->execute([":organisme" => $organisme]);
+$statutNormal = $stmt->fetchColumn();
+
+$stmt = $pdo->prepare("SELECT COUNT(*) FROM bordereaux WHERE organisme = :organisme AND statut = 'brouillon'");
+$stmt->execute([":organisme" => $organisme]);
+$bordereauxBrouillon = $stmt->fetchColumn();
 
 $stmt = $pdo->prepare("
     SELECT *
@@ -94,6 +122,7 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([":organisme" => $organisme]);
 $bordereaux = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 
 $lienBordereau = "../bordereau.php?organisme=" . urlencode($organisme);
 ?>
@@ -455,6 +484,25 @@ $lienBordereau = "../bordereau.php?organisme=" . urlencode($organisme);
         </div>
     </section>
 
+    <!-- Visual Analytics Graphs Section -->
+    <section class="grid md:grid-cols-2 gap-6 mb-7">
+        <div class="section-card">
+            <h3 class="text-xl font-black text-slate-900 mb-1">📊 Statuts des Bordereaux</h3>
+            <p class="text-xs text-slate-500 mb-4">Répartition des bordereaux générés par état de traitement.</p>
+            <div style="height: 250px; position: relative;">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="text-xl font-black text-slate-900 mb-1">⚠️ Délais & Risques Dossiers</h3>
+            <p class="text-xs text-slate-500 mb-4">Volume total des dossiers par niveau de risque et délai de sortie.</p>
+            <div style="height: 250px; position: relative;">
+                <canvas id="riskChart"></canvas>
+            </div>
+        </div>
+    </section>
+
     <section class="section-card">
         <div class="flex flex-wrap gap-4 justify-between items-end mb-5">
             <div>
@@ -599,5 +647,70 @@ $lienBordereau = "../bordereau.php?organisme=" . urlencode($organisme);
 
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctxStatus = document.getElementById('statusChart');
+    if (ctxStatus) {
+        new Chart(ctxStatus, {
+            type: 'doughnut',
+            data: {
+                labels: ['Enregistrés', 'Envoyés', 'Acceptés', 'Rejetés', 'Brouillons'],
+                datasets: [{
+                    data: [
+                        <?= (int)$bordereauxEnregistres ?>,
+                        <?= (int)$bordereauxEnvoyes ?>,
+                        <?= (int)$bordereauxAcceptes ?>,
+                        <?= (int)$bordereauxRejetes ?>,
+                        <?= (int)$bordereauxBrouillon ?>
+                    ],
+                    backgroundColor: ['#10b981', '#3b82f6', '#14b8a6', '#ef4444', '#f59e0b'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { weight: 'bold', size: 12 } } }
+                }
+            }
+        });
+    }
+
+    const ctxRisk = document.getElementById('riskChart');
+    if (ctxRisk) {
+        new Chart(ctxRisk, {
+            type: 'bar',
+            data: {
+                labels: ['Normal (<45j)', 'Alerte 45j', 'Risque Retard (60j+)', 'Risque Rejet (90j+)'],
+                datasets: [{
+                    label: 'Nombre de Dossiers',
+                    data: [
+                        <?= (int)$statutNormal ?>,
+                        <?= (int)$alerte45 ?>,
+                        <?= (int)$risqueRetard ?>,
+                        <?= (int)$risqueRejet ?>
+                    ],
+                    backgroundColor: ['#10b981', '#d97706', '#ef4444', '#991b1b'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+});
+</script>
+
 </body>
-</html>
+</html>
