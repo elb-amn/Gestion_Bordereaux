@@ -1,6 +1,8 @@
 <?php
 function ajouterHistorique($pdo, $typeAction, $description, $organisme = null, $idBordereau = null) {
-    $utilisateur = $_SESSION['email'] ?? $_SESSION['user_nom'] ?? 'Utilisateur';
+    $prenom     = $_SESSION['prenom'] ?? '';
+    $nom        = $_SESSION['nom']    ?? '';
+    $utilisateur = trim("$prenom $nom") ?: ($_SESSION['email'] ?? $_SESSION['user_nom'] ?? 'Utilisateur');
 
     $stmt = $pdo->prepare("
         INSERT INTO historique_baf

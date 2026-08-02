@@ -689,9 +689,17 @@ foreach ($orgRiskList  as $row) { $orgRisks[$row['organisme']] = $row; }
                     B
                 </div>
             </a>
-    
 
-            
+            <a href="historique.php" class="action-card">
+                <div>
+                    <p class="text-sm text-slate-500 font-semibold">Journal des actions</p>
+                    <h4 class="text-xl font-black">Historique BAF</h4>
+                </div>
+                <div class="action-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:white;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">
+                    H
+                </div>
+            </a>
+
         </div>
     </section>
 
