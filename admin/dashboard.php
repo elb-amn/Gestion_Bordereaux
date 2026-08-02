@@ -116,6 +116,39 @@ $imports = $pdo->query("
     ORDER BY date_import DESC
     LIMIT 8
 ")->fetchAll(PDO::FETCH_ASSOC);
+
+// ── Per-organism analytics data for charts ───────────────────────────────────
+$orgStatsList = $pdo->query("
+    SELECT
+        b.organisme,
+        COUNT(b.id_bordereau)                                            AS total_bordereaux,
+        COUNT(CASE WHEN b.statut = 'enregistre'  THEN 1 END)            AS nb_enregistre,
+        COUNT(CASE WHEN b.statut = 'envoye'      THEN 1 END)            AS nb_envoye,
+        COUNT(CASE WHEN b.statut = 'accepte'     THEN 1 END)            AS nb_accepte,
+        COUNT(CASE WHEN b.statut = 'rejete'      THEN 1 END)            AS nb_rejete,
+        COUNT(CASE WHEN b.statut = 'brouillon'   THEN 1 END)            AS nb_brouillon,
+        COUNT(CASE WHEN b.statut = 'en_attente'  THEN 1 END)            AS nb_attente
+    FROM bordereaux b
+    GROUP BY b.organisme
+")->fetchAll(PDO::FETCH_ASSOC);
+
+$orgRiskList = $pdo->query("
+    SELECT
+        b.organisme,
+        COUNT(CASE WHEN bl.statut_delai = 'normal'        THEN 1 END)   AS nb_normal,
+        COUNT(CASE WHEN bl.statut_delai = 'alerte_45'     THEN 1 END)   AS nb_alerte,
+        COUNT(CASE WHEN bl.statut_delai = 'risque_retard'  THEN 1 END)  AS nb_retard,
+        COUNT(CASE WHEN bl.statut_delai = 'risque_rejet'   THEN 1 END)  AS nb_rejet
+    FROM bordereau_lignes bl
+    INNER JOIN bordereaux b ON bl.id_bordereau = b.id_bordereau
+    GROUP BY b.organisme
+")->fetchAll(PDO::FETCH_ASSOC);
+
+// Index by organisme name for easy lookup
+$orgStats = [];
+foreach ($orgStatsList as $row) { $orgStats[$row['organisme']] = $row; }
+$orgRisks = [];
+foreach ($orgRiskList  as $row) { $orgRisks[$row['organisme']] = $row; }
 ?>
 
 <!DOCTYPE html>
@@ -126,6 +159,7 @@ $imports = $pdo->query("
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
         body {
@@ -496,6 +530,136 @@ $imports = $pdo->query("
         </div>
     </section>
 
+    <!-- ═══════════════════════════════════════════════════════════
+         STATISTIQUES PAR ORGANISME
+    ════════════════════════════════════════════════════════════════ -->
+    <section class="section-card">
+        <div class="mb-6">
+            <h3 class="text-2xl font-black text-slate-900">Statistiques par Organisme</h3>
+            <p class="text-slate-500 mt-1 font-medium">Analyse comparative des bordereaux et des dossiers à risque pour chaque organisme.</p>
+        </div>
+
+        <?php
+        $orgDefs = [
+            ['key'=>'CNOPS',       'gradient'=>'linear-gradient(135deg,#1e3a8a,#2563eb)', 'accent'=>'#2563eb'],
+            ['key'=>'CNSS',        'gradient'=>'linear-gradient(135deg,#065f46,#059669)', 'accent'=>'#059669'],
+            ['key'=>'AMO TADAMON', 'gradient'=>'linear-gradient(135deg,#5b21b6,#7c3aed)', 'accent'=>'#7c3aed'],
+        ];
+        foreach ($orgDefs as $idx => $od):
+            $s = $orgStats[$od['key']] ?? ['total_bordereaux'=>0,'nb_enregistre'=>0,'nb_envoye'=>0,'nb_accepte'=>0,'nb_rejete'=>0,'nb_brouillon'=>0,'nb_attente'=>0];
+            $r = $orgRisks[$od['key']] ?? ['nb_normal'=>0,'nb_alerte'=>0,'nb_retard'=>0,'nb_rejet'=>0];
+            $chartIdStatus = 'status_' . $idx;
+            $chartIdRisk   = 'risk_'   . $idx;
+        ?>
+        <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-sm mb-6">
+
+            <!-- Organism header bar -->
+            <div class="px-6 py-4 flex items-center justify-between" style="background:<?= $od['gradient'] ?>">
+                <div>
+                    <span class="text-white font-black text-xl"><?= htmlspecialchars($od['key']) ?></span>
+                    <span class="ml-3 text-white/70 text-sm font-semibold"><?= (int)$s['total_bordereaux'] ?> bordereaux au total</span>
+                </div>
+                <div class="flex gap-3 text-xs font-bold">
+                    <span class="bg-white/20 text-white px-3 py-1 rounded-full"><?= (int)$s['nb_accepte'] ?> Acceptés</span>
+                    <span class="bg-white/20 text-white px-3 py-1 rounded-full"><?= (int)$s['nb_rejete'] ?> Rejetés</span>
+                </div>
+            </div>
+
+            <!-- Stats row -->
+            <div class="grid grid-cols-5 divide-x divide-slate-100 bg-white border-b border-slate-100">
+                <?php
+                $statCells = [
+                    ['Enregistrés', $s['nb_enregistre'], '#10b981'],
+                    ['Envoyés',     $s['nb_envoye'],     '#3b82f6'],
+                    ['Acceptés',    $s['nb_accepte'],    '#14b8a6'],
+                    ['Rejetés',     $s['nb_rejete'],     '#ef4444'],
+                    ['Brouillons',  $s['nb_brouillon'],  '#f59e0b'],
+                ];
+                foreach ($statCells as [$label, $val, $clr]):
+                ?>
+                <div class="py-4 px-5 text-center">
+                    <div class="text-2xl font-black" style="color:<?= $clr ?>"><?= (int)$val ?></div>
+                    <div class="text-xs font-semibold text-slate-400 mt-1"><?= $label ?></div>
+                </div>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Charts row -->
+            <div class="grid md:grid-cols-2 gap-0 divide-x divide-slate-100 bg-white">
+                <div class="p-6">
+                    <div class="text-sm font-black text-slate-700 mb-1">Statuts des Bordereaux</div>
+                    <div class="text-xs text-slate-400 mb-4">Répartition par état de traitement</div>
+                    <div style="height:200px; position:relative;">
+                        <canvas id="<?= $chartIdStatus ?>"></canvas>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="text-sm font-black text-slate-700 mb-1">Délais &amp; Risques Dossiers</div>
+                    <div class="text-xs text-slate-400 mb-4">Volume de dossiers par niveau de risque</div>
+                    <div style="height:200px; position:relative;">
+                        <canvas id="<?= $chartIdRisk ?>"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk risk alert strip (only if risks exist) -->
+            <?php if (($r['nb_alerte'] + $r['nb_retard'] + $r['nb_rejet']) > 0): ?>
+            <div class="px-6 py-3 bg-red-50 border-t border-red-100 flex flex-wrap gap-4 text-sm font-bold">
+                <?php if ($r['nb_alerte'] > 0): ?>
+                <span class="text-amber-700">⚠ <?= $r['nb_alerte'] ?> dossiers Alerte 45j</span>
+                <?php endif; ?>
+                <?php if ($r['nb_retard'] > 0): ?>
+                <span class="text-red-600">⚠ <?= $r['nb_retard'] ?> dossiers Risque Retard</span>
+                <?php endif; ?>
+                <?php if ($r['nb_rejet'] > 0): ?>
+                <span class="text-red-900">⚠ <?= $r['nb_rejet'] ?> dossiers Risque Rejet</span>
+                <?php endif; ?>
+            </div>
+            <?php endif; ?>
+
+        </div>
+
+        <script>
+        (function() {
+            // Status doughnut
+            new Chart(document.getElementById('<?= $chartIdStatus ?>'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Enregistrés','Envoyés','Acceptés','Rejetés','Brouillons','En attente'],
+                    datasets:[{
+                        data: [<?= (int)$s['nb_enregistre'] ?>,<?= (int)$s['nb_envoye'] ?>,<?= (int)$s['nb_accepte'] ?>,<?= (int)$s['nb_rejete'] ?>,<?= (int)$s['nb_brouillon'] ?>,<?= (int)$s['nb_attente'] ?>],
+                        backgroundColor: ['#10b981','#3b82f6','#14b8a6','#ef4444','#f59e0b','#94a3b8'],
+                        borderWidth: 2, borderColor:'#ffffff'
+                    }]
+                },
+                options: {
+                    responsive:true, maintainAspectRatio:false,
+                    plugins:{ legend:{ position:'bottom', labels:{ font:{weight:'bold',size:11}, padding:8 } } }
+                }
+            });
+            // Risk bar
+            new Chart(document.getElementById('<?= $chartIdRisk ?>'), {
+                type: 'bar',
+                data: {
+                    labels: ['Normal (<45j)','Alerte 45j','Risque Retard','Risque Rejet'],
+                    datasets:[{
+                        label:'Dossiers',
+                        data: [<?= (int)$r['nb_normal'] ?>,<?= (int)$r['nb_alerte'] ?>,<?= (int)$r['nb_retard'] ?>,<?= (int)$r['nb_rejet'] ?>],
+                        backgroundColor:['#10b981','#f59e0b','#ef4444','#7f1d1d'],
+                        borderRadius:7
+                    }]
+                },
+                options: {
+                    responsive:true, maintainAspectRatio:false,
+                    scales:{ y:{ beginAtZero:true, ticks:{ precision:0 } } },
+                    plugins:{ legend:{ display:false } }
+                }
+            });
+        })();
+        </script>
+
+        <?php endforeach; ?>
+    </section>
 
     <section class="section-card">
         <div class="flex flex-wrap justify-between items-end gap-4 mb-5">
