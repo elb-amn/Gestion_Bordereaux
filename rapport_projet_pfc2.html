@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport PFE - PFC 2</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            font-size: 11.5pt;
+            line-height: 1.6;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+        }
+
+        .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        .report-title {
+            color: #1e3a8a;
+            font-size: 24pt;
+            font-weight: 800;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .chapter-title {
+            color: #1e40af;
+            font-size: 16pt;
+            font-weight: 800;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 6px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            page-break-before: always;
+        }
+
+        .section-title {
+            color: #0f766e;
+            font-size: 13pt;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .subsection-title {
+            color: #334155;
+            font-size: 11.5pt;
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 12px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+
+        .report-table th, .report-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .report-table th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .report-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .code-block {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9.5pt;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 15px 0;
+        }
+
+        code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 10pt;
+        }
+
+        .callout {
+            border-left: 4px solid #2563eb;
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 25px 0;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            z-index: 1000;
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">📥 Imprimer / Telecharger PDF</button>
+
+<div class="report-container">
+    <h1 class='report-title'>📄 RAPPORT DE PROJET DE FIN DE CYCLE (PFE)</h1>
+<hr class='divider'>
+<h3 class='section-title'><strong>ÉCOLE SUPÉRIEURE DE MANAGEMENT, DE TÉLÉCOMMUNICATIONS ET D'INFORMATIQUE (SUP MTI)</strong></h3>
+<h4 class='subsection-title'><strong>Licence en Ingénierie des Systèmes Informatiques (ISI)</strong></h4>
+<p><strong>Année Académique : 2025 - 2026</strong></p>
+<hr class='divider'>
+<h1 class='report-title'>🎓 DÉVELOPPEMENT ET ENHANCEMENT D'UNE APPLICATION WEB POUR LA GESTION ET LE SUIVI ANALYTIQUE DES BORDEREAUX HOSPITALIERS AU SEIN DU BUREAU D'ADMISSION ET DE FACTURATION (BAF)</h1>
+<p><strong>Réalisé par :</strong> [Votre Nom & Prénom]  </p>
+<p><strong>Encadrant Pédagogique :</strong> M. ZELLOU Ahmed  </p>
+<p><strong>Encadrante Professionnelle :</strong> Mme. BOURASS Amal  </p>
+<p><strong>Organisme d'Accueil :</strong> Centre Hospitalier Universitaire (CHU) Mohammed VI – Centre d'Oncologie Hassan II (Oujda)</p>
+<hr class='divider'>
+<h2 class='chapter-title'>📑 TABLE DES MATIÈRES</h2>
+<ol><li><a href="#-dédicace--remerciements">Dédicace & Remerciements</a></li></ol>
+<ol><li><a href="#-résumé--abstract">Résumé (Français) & Abstract (English)</a></li></ol>
+<ol><li><a href="#-introduction-générale">Introduction Générale</a></li></ol>
+<ol><li><a href="#-chapitre-i--contexte-du-projet--étude-de-lexistant">Chapitre I : Contexte du Projet & Étude de l'Existant</a></li></ol>
+<ul><li>1.1 Présentation de l'organisme d'accueil (CHU Mohammed VI & Centre d'Oncologie Hassan II)</li></ul>
+<ul><li>1.2 Le Bureau d'Admission et de Facturation (BAF) & Service SAAE</li></ul>
+<ul><li>1.3 Étude du système existant et limites identifiées</li></ul>
+<ul><li>1.4 Solution proposée & Objectifs du projet</li></ul>
+<ul><li>1.5 Cahier des charges (Besoins Fonctionnels & Non Fonctionnels)</li></ul>
+<ul><li>1.6 Contraintes techniques & Planning Prévisionnel</li></ul>
+<ol><li><a href="#-chapitre-ii--analyse-et-conception-uml--merise">Chapitre II : Analyse et Conception (UML & Merise)</a></li></ol>
+<ul><li>2.1 Identification des Acteurs du système</li></ul>
+<ul><li>2.2 Diagramme de Cas d'Utilisation UML</li></ul>
+<ul><li>2.3 Modèle Conceptuel des Données (MCD) & Modèle Logique (MLD)</li></ul>
+<ul><li>2.4 Diagrammes de Séquence UML (Importation, Édition, Génération)</li></ul>
+<ol><li><a href="#-chapitre-iii--réalisation-architecture-et-nouvelles-fonctionnalités">Chapitre III : Réalisation, Architecture et Nouvelles Fonctionnalités</a></li></ol>
+<ul><li>3.1 Environnement et Outils de Développement</li></ul>
+<ul><li>3.2 Architecture Logicielle du Projet (3 Tiers & Arborescence)</li></ul>
+<ul><li>3.3 Présentation des Interfaces et des Améliorations Apportées</li></ul>
+<ul><li>A. Interface de Connexion & Sécurité des Accès</li></ul>
+<ul><li>B. Espace Administrateur & Design des Cartes d'Organismes (CNOPS, CNSS, AMO TADAMON)</li></ul>
+<ul><li>C. Tableaux de Bord Utilisateurs & Graphiques Analytiques Interactifs (Chart.js)</li></ul>
+<ul><li>D. Correcteur Synthétique des Délais et Risques Dossiers</li></ul>
+<ul><li>E. Nouveau Module d'Édition et de Modification des Bordereaux en Temps Réel</li></ul>
+<ul><li>F. Module d'Importation Excel & Algorithme de Découpage Automatique</li></ul>
+<ul><li>G. Impression PDF & Bordereau d'Envoi Hebdomadaire</li></ul>
+<ol><li><a href="#-conclusion-générale--perspectives">Conclusion Générale & Perspectives</a></li></ol>
+<hr class='divider'>
+<h2 class='chapter-title'>💙 DÉDICACE & REMERCIEMENTS</h2>
+<h3 class='section-title'>Dédicace</h3>
+<p><em>Je dédie ce travail à mes chers parents pour leur soutien inconditionnel, leur amour et leurs sacrifices tout au long de mes études, ainsi qu'à ma famille et mes amis pour leur présence encourageante.</em></p>
+<h3 class='section-title'>Remerciements</h3>
+<p><em>Je tiens tout d'abord à exprimer ma profonde gratitude à ALLAH le Tout-Puissant pour la force et la santé accordées durant la réalisation de ce projet.</em></p>
+<p><em>J'adresse mes remerciements les plus sincères à mon encadrant pédagogique, <strong>Monsieur Ahmed ZELLOU</strong>, pour son accompagnement, ses conseils avisés et sa rigueur scientifique.</em></p>
+<p><em>Mes remerciements s'adressent également à mon encadrante professionnelle, <strong>Madame Amal BOURASS</strong>, pour son accueil chaleureux au sein du Bureau d'Admission et de Facturation (BAF), sa disponibilité et ses explications précieuses du métier hospitalier.</em></p>
+<p><em>Enfin, je remercie le corps professoral et administratif de <strong>SUP MTI</strong> pour la qualité de la formation dispensée.</em></p>
+<hr class='divider'>
+<h2 class='chapter-title'>📝 RÉSUMÉ & ABSTRACT</h2>
+<h3 class='section-title'>Résumé (Français)</h3>
+<p>Ce projet de fin d'études porte sur la conception, le développement et l'optimisation d'une application web destinée à l'automatisation, la gestion et l'analyse décisionnelle des bordereaux hospitaliers au sein du Bureau d'Admission et de Facturation (BAF) du Centre d'Oncologie Hassan II (CHU Mohammed VI d'Oujda).</p>
+<p>L'application permet d'importer des fichiers Excel contenant les informations des patients et des factures, d'extraire automatiquement les données requises, d'évaluer les délais de sortie afin de détecter les risques de rejet/retard, et de découper automatiquement les dossiers par tranches de 10 pour générer des bordereaux conformes aux modèles officiels des organismes de prise en charge (<strong>CNOPS</strong>, <strong>CNSS</strong>, et <strong>AMO TADAMON</strong>).</p>
+<p>Dans le cadre des améliorations apportées à cette solution, un <strong>module d'édition directe</strong> a été intégré pour permettre aux administrateurs de modifier les en-têtes et les lignes de facturation en recalculant dynamiquement les montants en lettres et les totaux. De plus, des <strong>tableaux de bord analytiques interactifs (Chart.js)</strong> et des <strong>cartes de sélection d'organismes à design personnalisé</strong> ont été développés afin d'offrir une vision claire de l'état des bordereaux et du volume des dossiers à risque.</p>
+<p><strong>Mots-clés :</strong> <em>Gestion BAF, Bordereaux Hospitaliers, Import Excel, Chart.js, Édition Dynamique, CNOPS, CNSS, AMO TADAMON, PHP, MySQL.</em></p>
+<hr class='divider'>
+<h3 class='section-title'>Abstract (English)</h3>
+<p>This final year project focuses on the design, development, and enhancement of a web application dedicated to automating, managing, and analyzing hospital dispatch forms within the Admission and Billing Office (BAF) of the Hassan II Oncology Center (CHU Mohammed VI, Oujda).</p>
+<p>The system enables users to import Excel spreadsheets containing patient invoice details, automatically extract records, compute post-discharge delays to identify rejection risks, and split records into groups of 10 to generate standardized dispatch forms compliant with medical insurance providers (<strong>CNOPS</strong>, <strong>CNSS</strong>, and <strong>AMO TADAMON</strong>).</p>
+<p>Key enhancements introduced in this project include a <strong>real-time form editing module</strong> allowing administrators to modify dispatch details and patient line items with automatic total recalculation. Furthermore, <strong>interactive visual analytics dashboards (Chart.js)</strong> and <strong>customized organism cards</strong> were implemented to provide administrative personnel with clear insights into dispatch statuses and deadline risk distribution.</p>
+<p><strong>Keywords:</strong> <em>BAF Management, Hospital Dispatch Forms, Excel Import, Interactive Analytics, Real-time Form Editing, CNOPS, CNSS, AMO TADAMON, PHP, MySQL.</em></p>
+<hr class='divider'>
+<h2 class='chapter-title'>🎯 INTRODUCTION GÉNÉRALE</h2>
+<p>Dans un contexte de transformation numérique de l'administration hospitalière, la modernisation des outils de facturation est essentielle pour garantir l'efficacité des traitements et le recouvrement rapide des créances. Au sein du <strong>Bureau d’Admission et de Facturation (BAF)</strong> du CHU Mohammed VI d'Oujda, le traitement des factures destinées aux organismes payeurs (CNOPS, CNSS, AMO TADAMON) reposait historiquement sur la manipulation manuelle de fichiers Excel volumineux.</p>
+<p>Cette méthode manuelle présentait de nombreuses contraintes : temps de traitement élevé, risques d'erreurs de saisie ou d'omission, absence de centralisation et difficulté de suivi des délais légaux de dépôts des factures, pouvant conduire au rejet des dossiers.</p>
+<p>Pour répondre à ces enjeux, ce projet a pour objectif de concevoir et faire évoluer une application web complète permettant d'automatiser l'importation des fichiers Excel, de générer automatiquement les bordereaux par lots réglementaires, de fournir un suivi analytique en temps réel des risques de retard, et de permettre la modification sécurisée des documents d'envoi.</p>
+<hr class='divider'>
+<h2 class='chapter-title'>🏢 CHAPITRE I : CONTEXTE DU PROJET & ÉTUDE DE L'EXISTANT</h2>
+<h3 class='section-title'>1.1 Présentation de l'Organisme d'Accueil</h3>
+<p>Le <strong>Centre Hospitalier Universitaire (CHU) Mohammed VI d'Oujda</strong> est l'établissement public hospitalo-universitaire de référence dans la région de l'Oriental (inauguré en juillet 2014). Il regroupe plusieurs hôpitaux spécialisés dont le <strong>Centre d'Oncologie Hassan II</strong>, établissement spécialisé dans la prise en charge des affections cancéreuses, disposant de 45 lits d'hospitalisation et d'un hôpital de jour.</p>
+<h3 class='section-title'>1.2 Le Bureau d'Admission et de Facturation (BAF)</h3>
+<p>Le BAF relève du <strong>Service des Affaires Administratives et Économiques (SAAE)</strong>. Il est chargé d'accueillir les patients, d'enregistrer leurs entrées/sorties, de vérifier l'ouverture des droits auprès des organismes d'assurance maladie, d'établir la facturation des prestations et d'élaborer les bordereaux de transmission d'envoi.</p>
+<h3 class='section-title'>1.3 Étude de l'Existant & Limites Identifiées</h3>
+<p>L'étude préalable des opérations manuelles a mis en évidence les limites suivantes :</p>
+<ol><li><strong>Lenteur opérationnelle :</strong> Plusieurs heures nécessaires pour ouvrir, trier et regrouper les factures par organisme.</li></ol>
+<ol><li><strong>Risque de rejet pour dépassement de délai :</strong> Difficulté d'identifier rapidement les factures dont la date de sortie dépasse 45, 60 ou 90 jours.</li></ol>
+<ol><li><strong>Erreurs de calcul & d'alignement :</strong> Risques fréquents lors des sommes manuelles ou des reports dans les modèles Word/Excel.</li></ol>
+<ol><li><strong>Manque d'indicateurs visuels :</strong> Pas de tableau de bord consolidé sur les volumes de dossiers acceptés, rejetés ou en retard.</li></ol>
+<h3 class='section-title'>1.4 Solution Proposée & Objectifs</h3>
+<p>La solution développée apporte les fonctionnalités clés suivantes :</p>
+<ul><li><strong>Importation et lecture automatique Excel</strong> via <code>PhpSpreadsheet</code>.</li></ul>
+<ul><li><strong>Génération automatique de bordereaux par lots de 10 dossiers</strong>.</li></ul>
+<ul><li><strong>Moteur d'analyse des délais</strong> de sortie (<code>normal</code>, <code>alerte_45</code>, <code>risque_retard</code>, <code>risque_rejet</code>).</li></ul>
+<ul><li><strong>Module d'édition dynamique en temps réel</strong> pour l'administrateur.</li></ul>
+<ul><li><strong>Tableau de bord analytique graphique (Chart.js)</strong> pour la gestion visuelle des performances.</li></ul>
+<h3 class='section-title'>1.5 Cahier des Charges</h3>
+<h4 class='subsection-title'>Besoins Fonctionnels</h4>
+<table class='report-table'><thead><tr><th>ID</th><th>Besoin</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>BF-01</strong></td><td>Authentification & Rôles</td><td>Connexion sécurisée avec séparation des rôles (Admin / Utilisateur Organisme).</td></tr>
+<tr><td><strong>BF-02</strong></td><td>Importation Excel</td><td>Chargement des fichiers <code>.xlsx</code> / <code>.xls</code> et extraction des données patients/factures.</td></tr>
+<tr><td><strong>BF-03</strong></td><td>Calcul des Délais</td><td>Évaluation automatique des jours depuis la date de sortie.</td></tr>
+<tr><td><strong>BF-04</strong></td><td>Génération de Bordereaux</td><td>Découpage par lots de 10 dossiers par organisme.</td></tr>
+<tr><td><strong>BF-05</strong></td><td>Édition / Modification</td><td>Possibilité pour l'administrateur de modifier les lignes et en-têtes d'un bordereau.</td></tr>
+<tr><td><strong>BF-06</strong></td><td>Graphiques & Statistiques</td><td>Affichage de graphiques interactifs (Doughnut & Bar charts).</td></tr>
+<tr><td><strong>BF-07</strong></td><td>Impression & Expatriation</td><td>Génération de vues imprimables au format PDF officiel.</td></tr>
+</tbody></table>
+<h4 class='subsection-title'>Besoins Non-Fonctionnels</h4>
+<ul><li><strong>Ergonomie & Design :</strong> Interface moderne (Tailwind CSS) avec cartes thématiques distinctes par organisme.</li></ul>
+<ul><li><strong>Fiabilité des données :</strong> Calcul dynamique sans distorsion des totaux.</li></ul>
+<ul><li><strong>Sécurité :</strong> Contrôle des accès par session PHP et journalisation dans un historique d'audit (<code>historique_baf</code>).</li></ul>
+<hr class='divider'>
+<h2 class='chapter-title'>📑 CHAPITRE II : ANALYSE ET CONCEPTION (UML & MERISE)</h2>
+<h3 class='section-title'>2.1 Acteurs du Système</h3>
+<ol><li><strong>Administrateur :</strong> Accès global à tous les organismes, gestion des utilisateurs, édition/modification des bordereaux, consultation des statistiques générales.</li></ol>
+<ol><li><strong>Utilisateur BAF :</strong> Agent rattaché à un organisme spécifique (ex: CNOPS ou CNSS), importateur des fichiers Excel, gestionnaire du suivi des dates d'envoi et d'impression.</li></ol>
+<ol><li><strong>Système BAF :</strong> Moteur d'extraction Excel, découpage des lots, calcul des totaux et génération des graphiques.</li></ol>
+<hr class='divider'>
+<h3 class='section-title'>2.2 Diagramme de Cas d'Utilisation UML</h3>
+<pre class='code-block'>usecaseDiagram
+    actor Admin as &quot;Administrateur&quot;
+    actor User as &quot;Utilisateur BAF&quot;
+    actor System as &quot;Système BAF&quot;
+
+    User --&gt; (S&#039;authentifier)
+    User --&gt; (Importer Fichier Excel)
+    User --&gt; (Consulter Bordereaux de son Organisme)
+    User --&gt; (Saisir Date d&#039;Envoi)
+    User --&gt; (Imprimer PDF)
+    User --&gt; (Consulter Graphiques Analytics)
+
+    Admin --&gt; (S&#039;authentifier)
+    Admin --&gt; (Gérer les Utilisateurs)
+    Admin --&gt; (Consulter Tous les Organismes)
+    Admin --&gt; (Éditer / Modifier un Bordereau)
+    Admin --&gt; (Générer Bordereau Hebdomadaire)
+
+    (Importer Fichier Excel) ..&gt; (Extraire Données &amp; Calculer Délais) : &lt;&lt;include&gt;&gt;
+    (Extraire Données &amp; Calculer Délais) ..&gt; (Générer Lots de 10) : &lt;&lt;include&gt;&gt;
+</pre>
+<hr class='divider'>
+<h3 class='section-title'>2.3 Modèle Conceptuel (MCD) & Logique (MLD) des Données</h3>
+<h4 class='subsection-title'>Diagramme d'Entités-Associations (MCD)</h4>
+<pre class='code-block'>erDiagram
+    ORGANISMES ||--o{ UTILISATEURS : &quot;rattache (0,N)&quot;
+    UTILISATEURS ||--o{ IMPORTS_EXCEL : &quot;effectue (0,N)&quot;
+    UTILISATEURS ||--o{ BORDEREAUX : &quot;crée (0,N)&quot;
+    IMPORTS_EXCEL ||--o{ BORDEREAUX : &quot;génère (0,N)&quot;
+    IMPORTS_EXCEL ||--o{ PATIENTS : &quot;contient (0,N)&quot;
+    BORDEREAUX ||--|{ BORDEREAU_LIGNES : &quot;comprend (1,N)&quot;
+    PATIENTS ||--o{ BORDEREAU_LIGNES : &quot;lié à (0,N)&quot;
+    BORDEREAUX ||--o{ HISTORIQUE_BAF : &quot;journalise (0,N)&quot;
+</pre>
+<h4 class='subsection-title'>Modèle Logique des Données (MLD - Schéma Relationnel)</h4>
+<ul><li><strong><code>organismes</code></strong> (<u>id_organisme</u>, nom_organisme, type_calcul, format_bordereau, taux_prise_encharge)</li></ul>
+<ul><li><strong><code>utilisateurs</code></strong> (<u>id_utilisateur</u>, nom, prenom, email, mot_de_passe, role, #id_organisme)</li></ul>
+<ul><li><strong><code>imports_excel</code></strong> (<u>id_import</u>, nom_fichier, date_import, nombre_patients, montant_total, organisme, #id_utilisateur)</li></ul>
+<ul><li><strong><code>patients_cnops</code></strong> (<u>id_patient</u>, index_patient, adherents, beneficiaires, affiliations, immat, date_entree, date_sortie, service_entree, service_sortie, reference_facture, montant_total, montant_organisme, part_adherent, organisme, delai_jours, statut_delai, #id_utilisateur, #id_import)</li></ul>
+<ul><li><strong><code>bordereaux</code></strong> (<u>id_bordereau</u>, numero_bordereau, organisme, type_prestation, exercice, statut, nombre_dossiers, montant_total, montant_organisme, part_adherent, date_creation, date_envoi, #id_utilisateur, #id_import)</li></ul>
+<ul><li><strong><code>bordereau_lignes</code></strong> (<u>id_ligne</u>, #id_bordereau, #id_patient, ordre_ligne, delai_jours, statut_delai)</li></ul>
+<ul><li><strong><code>historique_baf</code></strong> (<u>id_historique</u>, type_action, description, utilisateur, organisme, #id_bordereau, date_action)</li></ul>
+<hr class='divider'>
+<h2 class='chapter-title'>💻 CHAPITRE III : RÉALISATION ET NOUVELLES FONCTIONNALITÉS</h2>
+<h3 class='section-title'>3.1 Environnement et Outils de Développement</h3>
+<ul><li><strong>Serveur Web Local :</strong> WAMP Server (Apache 2.4, PHP 8.2, MySQL 8.0).</li></ul>
+<ul><li><strong>Langages Côté Serveur :</strong> PHP (PDO, requêtes préparées, transactions).</li></ul>
+<ul><li><strong>Langages Côté Client :</strong> HTML5, JavaScript (ES6), CSS3.</li></ul>
+<ul><li><strong>Framework CSS :</strong> Tailwind CSS (CDN).</li></ul>
+<ul><li><strong>Bibliothèque d'Importation Excel :</strong> <code>PhpSpreadsheet</code> v5.7 via Composer.</li></ul>
+<ul><li><strong>Bibliothèque Graphique :</strong> <code>Chart.js</code> (rendu Canvas réactif).</li></ul>
+<ul><li><strong>Notifications Interactives :</strong> <code>SweetAlert2</code>.</li></ul>
+<hr class='divider'>
+<h3 class='section-title'>3.2 Architecture de l'Application</h3>
+<pre class='code-block'>c:\wamp64\www\PFC 2\
+├── 📄 index.php                   # Page de connexion principale
+├── 📄 bordereau.php               # Formulaire d&#039;upload Excel par organisme
+├── 📄 import_excel.php            # Moteur d&#039;importation, de tri et de découpage
+├── 📄 bordereau_view.php          # Vue détaillée du bordereau &amp; intégration mode édition
+├── 📄 update_bordereau.php        # Script backend de mise à jour des modifications
+├── 📄 bordereaux_list.php         # Historique global des bordereaux
+├── 📁 admin/
+│   ├── 📄 dashboard.php           # Tableau de bord Admin avec cartes Organismes
+│   ├── 📄 users.php               # Gestion des utilisateurs et attributions
+│   └── 📄 bordereaux_envoi.php    # Suivi des expéditions
+├── 📁 user/
+│   └── 📄 dashboard.php           # Dashboard Utilisateur avec Graphiques Chart.js
+├── 📁 templates/
+│   ├── 📄 bordereau_cnops.php     # Modèle officiel d&#039;impression CNOPS / Mode Édition
+│   └── 📄 bordereau_cnss.php      # Modèle officiel d&#039;impression CNSS / Mode Édition
+└── 📁 style/
+    └── 📄 bordereau.css           # Styles généraux et règles CSS d&#039;édition
+</pre>
+<hr class='divider'>
+<h3 class='section-title'>3.3 Présentation des Nouvelles Fonctionnalités Réalisées</h3>
+<h4 class='subsection-title'>A. Design Personnalisé des Cartes d'Organismes (Espace Admin)</h4>
+<p>Dans le tableau de bord administrateur (<a href="file:///c:/wamp64/www/PFC%202/admin/dashboard.php">admin/dashboard.php</a>), chaque organisme dispose désormais d'une identité visuelle distincte permettant à l'utilisateur de repérer immédiatement la structure concernée :</p>
+<ul><li><strong>CNOPS :</strong> Thème Bleu Royal (<code>CNOPS • Secteur Public</code>) avec icône médicale dédiée.</li></ul>
+<ul><li><strong>CNSS :</strong> Thème Émeraude (<code>CNSS • Secteur Privé</code>) avec icône de protection.</li></ul>
+<ul><li><strong>AMO TADAMON :</strong> Thème Violet/Pourpre (<code>AMO TADAMON • Solidarité</code>) avec icône de solidarité.</li></ul>
+<pre class='code-block'>// Exemple de fonction de thématisation dynamique des organismes
+function getOrganismeStyle($nomOrganisme) {
+    $nom = strtoupper(trim($nomOrganisme));
+    if ($nom === &#039;CNOPS&#039;) {
+        return [
+            &#039;card_bg&#039; =&gt; &#039;linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)&#039;,
+            &#039;badge&#039; =&gt; &#039;CNOPS • Secteur Public&#039;,
+            &#039;icon&#039; =&gt; &#039;&lt;svg ...&gt;...&lt;/svg&gt;&#039;
+        ];
+    }
+    // ...
+}
+</pre>
+<hr class='divider'>
+<h4 class='subsection-title'>B. Tableaux de Bord Analytiques Interactifs (Chart.js)</h4>
+<p>Afin d'offrir une vision décisionnelle claire, l'espace utilisateur (<a href="file:///c:/wamp64/www/PFC%202/user/dashboard.php">user/dashboard.php</a>) intègre deux graphiques dynamiques :</p>
+<ol><li>🍩 <strong>Graphique Donut (Statuts des Bordereaux) :</strong> Illustre la proportion des bordereaux Enregistrés, Envoyés, Acceptés, Rejetés et Brouillons.</li></ol>
+<ol><li>📊 <strong>Graphique en Barres (Analyse des Risques & Délais Dossiers) :</strong> Visualise le volume des dossiers selon le niveau de risque (<code>Normal <45j</code>, <code>Alerte 45j</code>, <code>Risque Retard 60j+</code>, <code>Risque Rejet 90j+</code>).</li></ol>
+<pre class='code-block'>// Initialisation du graphique Doughnut des statuts
+new Chart(document.getElementById(&#039;statusChart&#039;), {
+    type: &#039;doughnut&#039;,
+    data: {
+        labels: [&#039;Enregistrés&#039;, &#039;Envoyés&#039;, &#039;Acceptés&#039;, &#039;Rejetés&#039;, &#039;Brouillons&#039;],
+        datasets: [{
+            data: [countEnregistres, countEnvoyes, countAcceptes, countRejetes, countBrouillons],
+            backgroundColor: [&#039;#10b981&#039;, &#039;#3b82f6&#039;, &#039;#14b8a6&#039;, &#039;#ef4444&#039;, &#039;#f59e0b&#039;]
+        }]
+    }
+});
+</pre>
+<hr class='divider'>
+<h4 class='subsection-title'>C. Correction & Agrégation des Compteurs de Risque</h4>
+<p>Auparavant, les cartes de statistiques affichaient une valeur nulle (<code>0</code>) car la requête s'effectuait sur la table globale <code>patients_cnops</code>. La requête SQL a été ajustée pour joindre <code>bordereau_lignes</code> à <code>bordereaux</code>, garantissant le comptage exact des dossiers affectés aux bordereaux actifs :</p>
+<pre class='code-block'>SELECT COUNT(*) 
+FROM bordereau_lignes bl
+INNER JOIN bordereaux b ON bl.id_bordereau = b.id_bordereau
+WHERE b.organisme = :organisme AND bl.statut_delai = &#039;alerte_45&#039;;
+</pre>
+<p><em>Résultat vérifié :</em> <strong>66 dossiers en Alerte 45j</strong> pour CNOPS et <strong>21 dossiers</strong> pour CNSS.</p>
+<hr class='divider'>
+<h4 class='subsection-title'>D. Nouveau Module d'Édition et de Modification des Bordereaux</h4>
+<p>Le bouton <strong>"✏️ Modifier Bordereau"</strong> permet à l'administrateur de basculer en mode édition sur la page <a href="file:///c:/wamp64/www/PFC%202/bordereau_view.php">bordereau_view.php</a> :</p>
+<ul><li><strong>Champs d'en-tête éditables :</strong> <code>N° Bordereau</code>, <code>Type Prestation</code>, <code>Exercice</code>, <code>Organisme</code>.</li></ul>
+<ul><li><strong>Lignes de facturation éditables :</strong> <code>Index Patient</code>, <code>Adhérents</code>, <code>Bénéficiaires</code>, <code>Immatriculation</code>, <code>Dates</code>, <code>Montants</code>.</li></ul>
+<ul><li><strong>Recalcul automatique en JavaScript :</strong> La modification d'un montant réactualise instantanément la ligne TOTAL au bas du tableau.</li></ul>
+<ul><li><strong>Conversion en Lettres Server-Side :</strong> Lors de la sauvegarde (<code>update_bordereau.php</code>), le montant en lettres (<code>montantEnLettres</code>) est automatiquement recalculé et mis à jour.</li></ul>
+<pre class='code-block'>// Enregistrement des modifications backend dans update_bordereau.php
+$stmtPatient = $pdo-&gt;prepare(&quot;
+    UPDATE patients_cnops SET
+        index_patient = :index_patient,
+        adherents = :adherents,
+        montant_total = :montant_total,
+        montant_organisme = :montant_organisme,
+        part_adherent = :part_adherent
+    WHERE id_patient = :id_patient
+&quot;);
+</pre>
+<hr class='divider'>
+<h2 class='chapter-title'>🔚 CONCLUSION GÉNÉRALE & PERSPECTIVES</h2>
+<h3 class='section-title'>Conclusion Générale</h3>
+<p>Ce projet de fin d'études a permis de concevoir, développer et faire évoluer une solution informatique sur mesure adaptée aux exigences opérationnelles du <strong>Bureau d’Admission et de Facturation (BAF)</strong> du CHU Mohammed VI d'Oujda. </p>
+<p>L'application développée automatise l'ensemble du processus : depuis l'acquisition des données Excel jusqu'à la production des bordereaux officiels par tranche de 10 dossiers, en passant par le calcul préventif des risques de dépassement de délais. Les récentes améliorations — à savoir <strong>l'édition directe des documents</strong>, <strong>l'intégration de graphiques analytiques interactifs (Chart.js)</strong> et <strong>l’optimisation visuelle des organismes</strong> — apportent un gain de temps considérable, réduisent le risque d'erreur humaine et offrent une traçabilité complète des opérations.</p>
+<h3 class='section-title'>Perspectives d'Évolution</h3>
+<p>Parmi les évolutions envisagées pour le futur de la plateforme :</p>
+<ol><li><strong>Notifications Automatiques par Email / SMS :</strong> Alerte automatique des agents lorsque des bordereaux approchent de la date limite de rejet (90 jours).</li></ol>
+<ol><li><strong>Module d'Exportation Excel Avancé :</strong> Génération automatique de récapitulatifs mensuels sous format Excel <code>.xlsx</code>.</li></ol>
+<ol><li><strong>Module AMO Généralisé :</strong> Intégration du modèle spécifique pour l'AMO dès publication de sa trame officielle finale.</li></ol>
+
+</div>
+
+</body>
+</html>
