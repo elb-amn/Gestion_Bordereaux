@@ -306,6 +306,7 @@ function toggleAiExpand() {
 }
 
 function clearAiChat() {
+    sessionStorage.removeItem('ai_baf_chat');
     document.getElementById('aiMessagesBox').innerHTML = `
         <div class="ai-msg bot">
             <div style="font-size: 22px;">🤖</div>
@@ -321,7 +322,7 @@ function sendAiPrompt(promptText) {
     document.getElementById('aiForm').dispatchEvent(new Event('submit'));
 }
 
-// Convert markdown subset into HTML with target="_blank"
+// Convert markdown subset into HTML (navigation dans le même onglet)
 function formatMarkdown(text) {
     if (!text) return '';
     let html = text
@@ -331,8 +332,25 @@ function formatMarkdown(text) {
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color:#2563eb;font-weight:700;text-decoration:underline;">$1</a>');
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" style="color:#2563eb;font-weight:700;text-decoration:underline;">$1</a>');
     return html;
+}
+
+// Restore chat history from sessionStorage on page load
+window.addEventListener('DOMContentLoaded', () => {
+    const savedChat = sessionStorage.getItem('ai_baf_chat');
+    if (savedChat) {
+        document.getElementById('aiMessagesBox').innerHTML = savedChat;
+        const box = document.getElementById('aiMessagesBox');
+        box.scrollTop = box.scrollHeight;
+    }
+});
+
+function saveAiChatState() {
+    const box = document.getElementById('aiMessagesBox');
+    if (box) {
+        sessionStorage.setItem('ai_baf_chat', box.innerHTML);
+    }
 }
 
 async function handleAiSubmit(e) {
@@ -398,6 +416,7 @@ async function handleAiSubmit(e) {
         }
         box.appendChild(botMsgEl);
         box.scrollTop = box.scrollHeight;
+        saveAiChatState();
 
     } catch (err) {
         const tEl = document.getElementById('aiTypingBubble');
@@ -413,6 +432,7 @@ async function handleAiSubmit(e) {
         `;
         box.appendChild(botMsgEl);
         box.scrollTop = box.scrollHeight;
+        saveAiChatState();
     }
 }
 </script>
