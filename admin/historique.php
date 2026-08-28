@@ -263,5 +263,7 @@ function typeConfig($type) {
     </div>
 </div>
 
+<?php require_once "../includes/ai_copilot_widget.php"; ?>
+
 </body>
 </html>

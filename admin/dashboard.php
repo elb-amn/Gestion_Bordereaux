@@ -881,5 +881,7 @@ document.getElementById('searchBordereau').addEventListener('input', function ()
 });
 </script>
 
+<?php require_once "../includes/ai_copilot_widget.php"; ?>
+
 </body>
-</html>
+</html>
