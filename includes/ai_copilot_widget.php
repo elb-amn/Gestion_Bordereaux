@@ -51,12 +51,17 @@
         transform: translateY(20px) scale(0.96);
         opacity: 0;
         pointer-events: none;
-        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s ease, height 0.25s ease;
     }
     .ai-chat-panel.open {
         transform: translateY(0) scale(1);
         opacity: 1;
         pointer-events: all;
+    }
+    .ai-chat-panel.expanded {
+        width: min(920px, calc(100vw - 50px));
+        height: min(88vh, 850px);
+        max-height: calc(100vh - 110px);
     }
 
     /* Chat Header */
@@ -231,6 +236,9 @@
             </div>
         </div>
         <div style="display: flex; align-items: center; gap: 6px;">
+            <button onclick="toggleAiExpand()" id="aiExpandBtn" title="Agrandir la fenêtre" style="background: rgba(255,255,255,0.12); border: none; color: white; border-radius: 6px; cursor: pointer; padding: 4px 8px; font-size: 13px; display: flex; align-items: center; justify-content: center; transition: background 0.15s;">
+                ⛶
+            </button>
             <button onclick="clearAiChat()" title="Effacer la discussion" style="background: none; border: none; color: white; opacity: 0.7; cursor: pointer; padding: 4px; font-size: 14px;">🗑️</button>
             <button onclick="toggleAiChat()" title="Fermer" style="background: none; border: none; color: white; opacity: 0.8; cursor: pointer; padding: 4px; font-size: 20px; line-height: 1;">×</button>
         </div>
@@ -269,6 +277,7 @@
 <!-- JavaScript Client -->
 <script>
 let aiChatOpen = false;
+let aiChatExpanded = false;
 
 function toggleAiChat() {
     aiChatOpen = !aiChatOpen;
@@ -278,6 +287,21 @@ function toggleAiChat() {
         document.getElementById('aiInput').focus();
     } else {
         panel.classList.remove('open');
+    }
+}
+
+function toggleAiExpand() {
+    aiChatExpanded = !aiChatExpanded;
+    const panel = document.getElementById('aiChatPanel');
+    const btn = document.getElementById('aiExpandBtn');
+    if (aiChatExpanded) {
+        panel.classList.add('expanded');
+        btn.innerHTML = '🗗';
+        btn.title = 'Réduire la fenêtre';
+    } else {
+        panel.classList.remove('expanded');
+        btn.innerHTML = '⛶';
+        btn.title = 'Agrandir la fenêtre';
     }
 }
 
@@ -297,7 +321,7 @@ function sendAiPrompt(promptText) {
     document.getElementById('aiForm').dispatchEvent(new Event('submit'));
 }
 
-// Convert markdown subset into HTML
+// Convert markdown subset into HTML with target="_blank"
 function formatMarkdown(text) {
     if (!text) return '';
     let html = text
@@ -307,7 +331,7 @@ function formatMarkdown(text) {
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>');
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color:#2563eb;font-weight:700;text-decoration:underline;">$1</a>');
     return html;
 }
 

@@ -140,7 +140,7 @@ try {
         if (!empty($critBord)) {
             $reply .= "🚨 **Bordereaux prioritaires à traiter immédiatement :**\n";
             foreach ($critBord as $cb) {
-                $reply .= "- [Bordereau {$cb['numero_bordereau']} ({$cb['organisme']})](bordereau_view.php?id={$cb['id_bordereau']}) : **{$cb['dossiers_rejet']} dossiers à +90j** (" . number_format($cb['montant'], 2, ',', ' ') . " DH)\n";
+                $reply .= "- [Bordereau {$cb['numero_bordereau']} ({$cb['organisme']})](../bordereau_view.php?id={$cb['id_bordereau']}) : **{$cb['dossiers_rejet']} dossiers à +90j** (" . number_format($cb['montant'], 2, ',', ' ') . " DH)\n";
             }
         }
 
@@ -205,10 +205,10 @@ try {
             $reply .= "Voici les bordereaux ayant fait l'objet d'un refus par les organismes :\n\n";
             foreach ($rejets as $rej) {
                 $motif = !empty($rej['motif_rejet']) ? $rej['motif_rejet'] : "Non spécifié";
-                $reply .= "• **[Bordereau {$rej['numero_bordereau']}](bordereau_view.php?id={$rej['id_bordereau']})** ({$rej['organisme']})\n";
+                $reply .= "• **[Bordereau {$rej['numero_bordereau']}](../bordereau_view.php?id={$rej['id_bordereau']})** ({$rej['organisme']})\n";
                 $reply .= "  - Montant : `" . number_format($rej['montant_total'], 2, ',', ' ') . " DH` ({$rej['nombre_dossiers']} dossiers)\n";
                 $reply .= "  - Motif : *{$motif}*\n";
-                $reply .= "  - [👉 Ouvrir pour rectifier / rééditer](bordereau_view.php?id={$rej['id_bordereau']})\n\n";
+                $reply .= "  - [👉 Ouvrir pour rectifier / rééditer](../bordereau_view.php?id={$rej['id_bordereau']})\n\n";
             }
         }
 
@@ -253,7 +253,7 @@ try {
                     $reply .= "  - Montant : **" . number_format($res['montant_total'], 2, ',', ' ') . " DH** | Organisme : **{$res['organisme']}**\n";
                     $reply .= "  - Délai sortie : $delaiBadge\n";
                     if (!empty($res['id_bordereau'])) {
-                        $reply .= "  - 📄 **Bordereau :** [{$res['numero_bordereau']} (Ligne {$res['ordre_ligne']})](bordereau_view.php?id={$res['id_bordereau']}) - Statut : `{$res['statut_bordereau']}`\n";
+                        $reply .= "  - 📄 **Bordereau :** [{$res['numero_bordereau']} (Ligne {$res['ordre_ligne']})](../bordereau_view.php?id={$res['id_bordereau']}) - Statut : `{$res['statut_bordereau']}`\n";
                     } else {
                         $reply .= "  - ℹ️ *Non encore affecté à un bordereau.*\n";
                     }
@@ -278,15 +278,16 @@ try {
         $reply = "### 📋 **Dernières Actions du Journal d'Audit (Historique BAF)**\n\n";
         foreach ($logs as $l) {
             $dateFmt = date('d/m/Y H:i', strtotime($l['date_action']));
-            $bordLink = !empty($l['numero_bordereau']) ? " - Bordereau [{$l['numero_bordereau']}](bordereau_view.php?id={$l['id_bordereau']})" : "";
+            $bordLink = !empty($l['numero_bordereau']) ? " - Bordereau [{$l['numero_bordereau']}](../bordereau_view.php?id={$l['id_bordereau']})" : "";
             $reply .= "• **{$l['type_action']}** ({$l['organisme']})\n";
             $reply .= "  - {$l['description']}{$bordLink}\n";
             $reply .= "  - 👤 *Par : {$l['utilisateur']} le {$dateFmt}*\n\n";
         }
-        $reply .= "[👉 Consulter l'historique complet des actions](admin/historique.php)";
+        $reply .= "[👉 Consulter l'historique complet des actions](historique.php)";
 
         $response = ['success' => true, 'reply' => $reply, 'type' => 'history_log'];
     }
+
 
     // 6. INTENTION : RAPPORT / NOTE DE SYNTHÈSE POUR LE DIRECTEUR
     elseif (preg_match('/(rapport|synthèse|synthese|directeur|note|bilan|résumé|resume|réunion|reunion)/i', $msgLower)) {
