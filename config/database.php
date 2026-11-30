@@ -1,6 +1,6 @@
 <?php
 $host = "localhost";
-$db_name = "pfc";
+$db_name = "projet";
 $username = "root";
 $password = "";
 
