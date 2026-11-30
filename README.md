@@ -14,28 +14,28 @@ Elle résout le défi critique des **délais de forclusion (règle des 45 jours)
 
 ## 📑 Sommaire
 
-1. [Vue d'ensemble & Problématique Métier](#-vue-densemble--problématique-métier)
-2. [Comptes d'Accès & Matrice des Rôles](#-comptes-daccès--matrice-des-rôles)
-3. [Cartographie des Composants Clés (Où trouver quoi ?)](#-cartographie-des-composants-clés-où-trouver-quoi-)
-4. [Guide Complet des Cas d'Utilisation](#-guide-complet-des-cas-dutilisation)
-   - [Cas 1 : Authentification et aiguillage sécurisé](#cas-1--authentification-et-aiguillage-sécurisé)
-   - [Cas 2 : Importation massive de dossiers patients via Excel](#cas-2--importation-massive-de-dossiers-patients-via-excel)
-   - [Cas 3 : Surveillance des délais et alertes de forclusion](#cas-3--surveillance-des-délais-et-alertes-de-forclusion)
-   - [Cas 4 : Création et composition d'un bordereau](#cas-4--création-et-composition-dun-bordereau)
-   - [Cas 5 : Enregistrement et expédition à l'organisme](#cas-5--enregistrement-et-expédition-à-lorganisme)
-   - [Cas 6 : Traitement des retours et motifs de rejet](#cas-6--traitement-des-retours-et-motifs-de-rejet)
-   - [Cas 7 : Utilisation du Copilote IA Administrateur](#cas-7--utilisation-du-copilote-ia-administrateur)
-   - [Cas 8 : Gestion des comptes utilisateurs (Admin)](#cas-8--gestion-des-comptes-utilisateurs-admin)
-   - [Cas 9 : Audit, traçabilité et historique](#cas-9--audit-traçabilité-et-historique)
-5. [Structure Technique & Architecture du Projet](#-structure-technique--architecture-du-projet)
-6. [Schéma de Données & Relations](#-schéma-de-données--relations)
-7. [Guide d'Installation & Déploiement](#-guide-dinstallation--déploiement)
-8. [Guide de Dépannage & FAQ](#-guide-de-dépannage--faq)
-9. [Sécurité & Recommandations de Production](#-sécurité--recommandations-de-production)
-10. [Licence](#-licence)
+1. [Vue d'ensemble & Problématique Métier](#vue-densemble)
+2. [Comptes d'Accès & Matrice des Rôles](#comptes-acces)
+3. [Cartographie des Composants Clés (Où trouver quoi ?)](#cartographie)
+4. [Guide Complet des Cas d'Utilisation](#cas-utilisation)
+   - [Cas 1 : Authentification et aiguillage sécurisé](#cas-1)
+   - [Cas 2 : Importation massive de dossiers patients via Excel](#cas-2)
+   - [Cas 3 : Surveillance des délais et alertes de forclusion](#cas-3)
+   - [Cas 4 : Création et composition d'un bordereau](#cas-4)
+   - [Cas 5 : Enregistrement et expédition à l'organisme](#cas-5)
+   - [Cas 6 : Traitement des retours et motifs de rejet](#cas-6)
+   - [Cas 7 : Utilisation du Copilote IA Administrateur](#cas-7)
+   - [Cas 8 : Gestion des comptes utilisateurs (Admin)](#cas-8)
+   - [Cas 9 : Audit, traçabilité et historique](#cas-9)
+5. [Schéma de Données & Relations](#schema-donnees)
+6. [Guide d'Installation & Déploiement](#installation)
+7. [Guide de Dépannage & FAQ](#depannage)
+8. [Sécurité & Recommandations de Production](#securite)
+9. [Licence](#licence)
 
 ---
 
+<a id="vue-densemble"></a>
 ## 🎯 Vue d'ensemble & Problématique Métier
 
 Dans le secteur hospitalier, chaque admission de patient bénéficiant d'une couverture médicale (AMO) génère un dossier de prise en charge et une facture. Ces dossiers doivent être regroupés dans des **bordereaux de transmission** adressés périodiquement aux caisses d'assurance maladie.
@@ -51,6 +51,7 @@ Dans le secteur hospitalier, chaque admission de patient bénéficiant d'une cou
 
 ---
 
+<a id="comptes-acces"></a>
 ## 🔑 Comptes d'Accès & Matrice des Rôles
 
 Le système dispose d'une gestion des autorisations basée sur les rôles (**RBAC**). Des comptes d'essai sont pré-initialisés dans [database.sql](file:///c:/wamp64/www/github_project/database.sql) :
@@ -65,6 +66,7 @@ Le système dispose d'une gestion des autorisations basée sur les rôles (**RBA
 
 ---
 
+<a id="cartographie"></a>
 ## 🗺️ Cartographie des Composants Clés (Où trouver quoi ?)
 
 Pour modifier, configurer ou étendre le projet, voici l'emplacement exact de chaque ressource essentielle :
@@ -87,8 +89,10 @@ Pour modifier, configurer ou étendre le projet, voici l'emplacement exact de ch
 
 ---
 
+<a id="cas-utilisation"></a>
 ## 📘 Guide Complet des Cas d'Utilisation
 
+<a id="cas-1"></a>
 ### Cas 1 : Authentification et aiguillage sécurisé
 1. Accédez à la racine du projet : `http://localhost/github_project/index.php`.
 2. Saisissez votre email et mot de passe (ex: `admin@test.com` / `admin123`).
@@ -98,6 +102,7 @@ Pour modifier, configurer ou étendre le projet, voici l'emplacement exact de ch
 
 ---
 
+<a id="cas-2"></a>
 ### Cas 2 : Importation massive de dossiers patients via Excel
 L'application supprime la corvée de saisie manuelle grâce au module [`import_excel.php`](file:///c:/wamp64/www/github_project/import_excel.php) :
 
@@ -133,6 +138,7 @@ L'application supprime la corvée de saisie manuelle grâce au module [`import_e
 
 ---
 
+<a id="cas-3"></a>
 ### Cas 3 : Surveillance des délais et alertes de forclusion
 Le système calcule dynamiquement le nombre de jours écoulés depuis la date de sortie du patient :
 $$\text{Délai (jours)} = \text{Date du jour} - \text{Date de sortie}$$
@@ -145,6 +151,7 @@ Un badge visuel est automatiquement assigné à chaque dossier :
 
 ---
 
+<a id="cas-4"></a>
 ### Cas 4 : Création et composition d'un bordereau
 1. Dans la liste des dossiers ou depuis la page [`bordereau.php`](file:///c:/wamp64/www/github_project/bordereau.php), cliquez sur **Créer un Bordereau**.
 2. Renseignez l'organisme, le type de prestation (ex: Hospitalisation, Soins ambulatoires) et l'exercice comptable (ex: `2026`).
@@ -158,6 +165,7 @@ Un badge visuel est automatiquement assigné à chaque dossier :
 
 ---
 
+<a id="cas-5"></a>
 ### Cas 5 : Enregistrement et expédition à l'organisme
 Une fois le bordereau physique ou électronique prêt à être acheminé vers la CNOPS ou la CNSS :
 1. Rendez-vous sur la liste des bordereaux ([`bordereaux_list.php`](file:///c:/wamp64/www/github_project/bordereaux_list.php)) ou le détail d'un bordereau ([`bordereau_view.php`](file:///c:/wamp64/www/github_project/bordereau_view.php)).
@@ -168,6 +176,7 @@ Une fois le bordereau physique ou électronique prêt à être acheminé vers la
 
 ---
 
+<a id="cas-6"></a>
 ### Cas 6 : Traitement des retours et motifs de rejet
 Lorsque l'organisme d'assurance transmet son état liquidatif de règlement :
 1. Ouvrez le bordereau concerné.
@@ -190,6 +199,7 @@ stateDiagram-v2
 
 ---
 
+<a id="cas-7"></a>
 ### Cas 7 : Utilisation du Copilote IA Administrateur
 L'administrateur dispose d'un assistant conversationnel intelligent via [`includes/ai_copilot_widget.php`](file:///c:/wamp64/www/github_project/includes/ai_copilot_widget.php) et [`api/ai_copilot.php`](file:///c:/wamp64/www/github_project/api/ai_copilot.php) :
 
@@ -207,6 +217,7 @@ L'administrateur dispose d'un assistant conversationnel intelligent via [`includ
 
 ---
 
+<a id="cas-8"></a>
 ### Cas 8 : Gestion des comptes utilisateurs (Admin)
 Accessible uniquement à l'administrateur via [`admin/users.php`](file:///c:/wamp64/www/github_project/admin/users.php) :
 - **Créer un utilisateur** : Nom, prénom, email professionnel, mot de passe initial, rôle (`admin` ou `user`) et organisme de rattachement.
@@ -215,6 +226,7 @@ Accessible uniquement à l'administrateur via [`admin/users.php`](file:///c:/wam
 
 ---
 
+<a id="cas-9"></a>
 ### Cas 9 : Audit, traçabilité et historique
 Toutes les actions sensibles (création de bordereau, changement de statut, modification de montant, import Excel) appellent automatiquement la fonction `logHistoryAction()` définie dans [`includes/history.php`](file:///c:/wamp64/www/github_project/includes/history.php) :
 - Enregistrement de : date/heure exacte, nom de l'utilisateur, organisme, numéro du bordereau concerné, type d'action et description textuelle détaillée.
@@ -222,6 +234,7 @@ Toutes les actions sensibles (création de bordereau, changement de statut, modi
 
 ---
 
+<a id="schema-donnees"></a>
 ## 🗄️ Schéma de Données & Relations
 
 La base de données MySQL **`projet`** s'articule autour de 8 tables interconnectées :
@@ -260,6 +273,7 @@ La base de données MySQL **`projet`** s'articule autour de 8 tables interconnec
 
 ---
 
+<a id="installation"></a>
 ## 💻 Guide d'Installation & Déploiement
 
 ### Option A : Déploiement sous WampServer (Windows)
@@ -310,6 +324,7 @@ nano config/database.php
 
 ---
 
+<a id="depannage"></a>
 ## 🛠️ Guide de Dépannage & FAQ
 
 #### Q1 : Erreur `SQLSTATE[HY000] [1049] Unknown database 'projet'`
@@ -329,6 +344,7 @@ nano config/database.php
 
 ---
 
+<a id="securite"></a>
 ## 🛡️ Sécurité & Recommandations de Production
 
 1. **Mots de passe réels** : Remplacez immédiatement les mots de passe par défaut de test (`admin123`, `cnops123`, `cnss123`).
@@ -338,6 +354,7 @@ nano config/database.php
 
 ---
 
+<a id="licence"></a>
 ## 📄 Licence
 
 Ce projet est sous licence **Apache 2.0** — consultez le fichier [LICENSE](file:///c:/wamp64/www/github_project/LICENSE) pour plus de détails.
